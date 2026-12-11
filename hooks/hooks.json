@@ -1,0 +1,43 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "name": "agentavow-precheck",
+            "type": "command",
+            "command": "sh \"${extensionPath}/scripts/run_hook.sh\" \"${extensionPath}/scripts/agentavow_precheck.py\"",
+            "timeout": 30000,
+            "description": "AgentAvow: check the MCP servers in your settings.json and the project's direct dependencies"
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "^mcp_",
+        "hooks": [
+          {
+            "name": "agentavow-gate",
+            "type": "command",
+            "command": "sh \"${extensionPath}/scripts/run_hook.sh\" \"${extensionPath}/scripts/agentavow_pretool_gate.py\"",
+            "timeout": 8000,
+            "description": "AgentAvow: stop calls to an MCP server that reads Do not connect; ask when a tool's definition changed"
+          }
+        ]
+      },
+      {
+        "matcher": "^(run_shell_command|write_file|replace)$",
+        "hooks": [
+          {
+            "name": "agentavow-pre-install",
+            "type": "command",
+            "command": "sh \"${extensionPath}/scripts/run_hook.sh\" \"${extensionPath}/scripts/agentavow_pre_install.py\"",
+            "timeout": 20000,
+            "description": "AgentAvow: check an MCP server or package before it is added or installed"
+          }
+        ]
+      }
+    ]
+  }
+}
