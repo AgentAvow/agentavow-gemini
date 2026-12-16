@@ -1,6 +1,6 @@
 # AgentAvow for Gemini CLI
 
-Checks your MCP servers and packages before Gemini uses them. Each check answers Safe to connect, Review before you connect, or Do not connect, with the reason. Under the answer you get a signed 0-100 trust score that anyone can recompute offline, an adoption score, and the findings behind them.
+Checks your MCP servers and packages before Gemini uses them. Each check answers Safe to connect, Review before you connect, or Do not connect, with the reason. Under the answer you get two scores, a signed 0-100 trust score anyone can verify offline and an adoption score, and the findings behind them.
 
 ## Install
 
