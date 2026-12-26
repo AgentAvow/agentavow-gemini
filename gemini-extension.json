@@ -1,12 +1,12 @@
 {
   "name": "agentavow",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Checks your MCP servers and packages before Gemini uses them: Safe to connect, Review before you connect, or Do not connect, with the reason, a signed 0-100 trust score and an adoption score.",
   "mcpServers": {
     "agentavow": {
       "httpUrl": "https://agentavow.com/mcp",
       "headers": {
-        "User-Agent": "gemini-cli-agentavow/0.2.0"
+        "User-Agent": "gemini-cli-agentavow/0.3.0"
       }
     }
   },
